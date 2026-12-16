@@ -1855,7 +1855,7 @@ double gamma3(double a, double omega0, double k0, double k1, double k2, double k
 
 double mymgF(double a, double yh, double yenv, double Rth, double omega0, double extpars[], double delta_initial, int model){
 	double h0 = 1./2997.92;
-	double dod, dod2, dRRth, fr0, var1, var2, var3, term1, term2, term3,hub,hubd;
+	double dod, dod2, dRRth, fr0, var1, var2, var3, term1, term2, term3, hub, hubd, M2, n;
 	double betadgp,xm3,xterm,delta,Mvir;
 	double Aphi;
 	double alphaofa[5],dalphaofa[5],lambda2; //EFTofDE
@@ -1977,8 +1977,8 @@ double mymgF(double a, double yh, double yenv, double Rth, double omega0, double
 
 					// Screening in Vainshtein only screens the fifth force part and preserves time dependent Planck Mass. 
 					// We separate these effects below. 
-					double M2 = alphai_eft(a,omega0,extpars[4],5); //  M2(a)/m_planck 
-					double n = 1./M2;
+					M2 = alphai_eft(a,omega0,extpars[4],5); //  M2(a)/m_planck 
+					n = 1./M2;
 					term3 = mu(a,var2,omega0,extpars,model) - n; // Linear G_effective without time-dep Planck Mass
 
 					// For Vainshtein models the prefactor is preserved (time-dependent Newton's constant)
